@@ -23,7 +23,7 @@
     "auth_scopes": "firebase",
     "region": "us-east1",
     "target": "app",
-    "cli": "%/bin/cli.sh",
+    "cli": "%/tools/bin/cli.sh",
     "fb_cli": "firebase -P %_project",
     "attributions": [
       "<a target=\"_blank\" href=\"https://icons8.com/icon/u3eLleSiSs6F/pawn\">Pawn</a> icon by <a target=\"_blank\" href=\"https://icons8.com\">Icons8</a>"
