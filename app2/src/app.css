@@ -8,22 +8,27 @@
   display: none;
 } */
 
-/* https://fonts.google.com/icons */
-.material-symbols {
-  font-family: 'Material Symbols Rounded';
-  font-weight: normal;
-  font-style: normal;
-  display: inline-block;
-  line-height: 1;
-  text-transform: none;
-  letter-spacing: normal;
-  word-wrap: normal;
-  white-space: nowrap;
-  direction: ltr;
-  font-size: 28px; /* Preferred icon size */
-  font-variation-settings:
-    'opsz' 28,
-    'wght' 200,
-    'FILL' 0,
-    'GRAD' 0;
+/* https://fonts.google.com/icons
+   tw/Icon draws an icon as a span of this class. In the base layer, so that a utility on an icon
+   wins over it: outside a layer its `display` beats `hidden`, and an icon meant to be hidden
+   shows. */
+@layer base {
+  .material-symbols {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    font-size: 28px; /* Preferred icon size */
+    font-variation-settings:
+      'opsz' 28,
+      'wght' 200,
+      'FILL' 0,
+      'GRAD' 0;
+  }
 }
