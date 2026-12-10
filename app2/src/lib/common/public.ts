@@ -7,3 +7,6 @@ export const Firebase = {
   appId: '1:1234567890:web:xxxxxxxxxxxxx',
   measurementId: 'G-XXXXXXXXXX',
 };
+
+// The account the server runs as: config.service_account in package.json.
+export const ServiceAccount = `app-server@${Firebase.projectId}.iam.gserviceaccount.com`;

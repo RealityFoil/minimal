@@ -1,31 +1,18 @@
 import { isString, recordEntries, recordFromEntries } from '@rf/common/identity.ts';
-import { DownloadedSecret } from '@rf/node.apis.gcloud/secrets.ts';
-import { WorkspaceDir } from '@rf/node.core/filesystem.ts';
-import { mkdir } from '@rf/node.core/process.ts';
 import { initializeAdmin } from '@rf/node.firebase/init.ts';
-import { join } from 'node:path';
-import { Firebase } from '../common/public.ts';
+import { Firebase, ServiceAccount } from '../common/public.ts';
 
-export async function initFirebase(params?: { useServiceAccount?: boolean }) {
-  if (params?.useServiceAccount ?? false) {
-    const secretDir = join(WorkspaceDir, 'secrets.local');
-    await mkdir(secretDir);
-    const client = new DownloadedSecret(
-      { context: { project: Firebase.projectId }, secretId: 'sa-key-ludathon-ide' },
-      { dir: secretDir, ext: 'json' },
-    );
-    await client.fetch({ cache: true });
-    const serviceAccount = JSON.parse(await client.read());
-    initializeAdmin({
-      serviceAccount,
-      projectId: Firebase.projectId,
-    });
-  } else {
-    initializeAdmin({
-      projectId: Firebase.projectId,
-      clientId: 'ludathon-ide@comicsans-games.iam.gserviceaccount.com',
-    });
-  }
+// The admin SDK as the app's service account, found by discovery: on Cloud Run the service runs
+// as it (config.service_account in package.json), and in a checkout the server impersonates it
+// through the developer's own sign-in, by a credentials file of this app's that initializeAdmin
+// writes at each start (@rf/node.firebase/localCredentials.ts; the package's auth:perm lets a
+// developer act as the account, once). The server's first lines say whose credentials it has.
+export async function initFirebase() {
+  initializeAdmin({
+    actAs: 'service-account',
+    clientId: ServiceAccount,
+    projectId: Firebase.projectId,
+  });
 
   const emu = process.env.VITE_FIREBASE_EMU;
   if (emu === 'TRUE') {
