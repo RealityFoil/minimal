@@ -17,7 +17,7 @@
   "config": {
     "extends": "package.svelteapp.json",
     "role": "app",
-    "config": "minimal",
+    "admin": "ADMIN@EXAMPLE.COM",
     "project": "PROJECT",
     "service_account": "app-server@PROJECT.iam.gserviceaccount.com",
     "auth_scopes": "firebase",
@@ -30,12 +30,10 @@
     ]
   },
   "scripts": {
-    "auth:init": "bash expand.sh %_cli gcloud auth init --config=%_config --project=%_project --impersonate-sa=%_service_account %_auth_scopes",
-    "auth:perm": "bash expand.sh gcloud iam service-accounts add-iam-policy-binding %_service_account --member=user:brian@mcbarron.net --role=roles/iam.serviceAccountTokenCreator",
-    "preauth": "bash expand.sh gcloud config configurations activate %_config",
-    "auth": "bash expand.sh %_cli fb auth login",
-    "preunauth": "gcloud config configurations activate default && bash expand.sh gcloud config configurations delete %_config",
-    "unauth": "firebase logout",
+    "// auth:perm": "Run once per developer, by someone who administers the project: lets the app's admin (config.admin), or the account given after -- (npm run -w @rf.minimal/app2 auth:perm -- <account>), act as the app's service account, as its dev server does through the developer's sign-in.",
+    "auth:perm": "bash -c 'gcloud iam service-accounts add-iam-policy-binding \"$npm_package_config_service_account\" --project=\"$npm_package_config_project\" --member=\"user:${1:-$npm_package_config_admin}\" --role=roles/iam.serviceAccountTokenCreator' --",
+    "auth:firebase": "bash expand.sh %_cli fb auth login",
+    "unauth:firebase": "firebase logout",
     "postclean": "bash expand.sh rm -rf .firebase/%_project && bash m svelte-init",
     "postpostclean": " rm -f static/assets && bash expand.sh ENV_MSYS=winsymlinks:nativestrict ln -s ../../assets/public static/assets",
     "dev": "vite --configLoader runner dev",

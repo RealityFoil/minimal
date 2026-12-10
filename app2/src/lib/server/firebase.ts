@@ -1,3 +1,4 @@
+import PackageConfig from '#pkg' with { type: 'json' };
 import { isString, recordEntries, recordFromEntries } from '@rf/common/identity.ts';
 import { initializeAdmin } from '@rf/node.firebase/init.ts';
 import { Firebase, ServiceAccount } from '../common/public.ts';
@@ -7,11 +8,15 @@ import { Firebase, ServiceAccount } from '../common/public.ts';
 // through the developer's own sign-in, by a credentials file of this app's that initializeAdmin
 // writes at each start (@rf/node.firebase/localCredentials.ts; the package's auth:perm lets a
 // developer act as the account, once). The server's first lines say whose credentials it has.
+// `admin` and `app` are for the messages a refusal gets: who administers the project, and whose
+// scripts to run.
 export async function initFirebase() {
   initializeAdmin({
     actAs: 'service-account',
     clientId: ServiceAccount,
     projectId: Firebase.projectId,
+    admin: PackageConfig.config.admin,
+    app: PackageConfig.name,
   });
 
   const emu = process.env.VITE_FIREBASE_EMU;
